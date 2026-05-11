@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chrome for Developers{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Text:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/images/chrome-logo.svg" type="image/svg+xml">
+</head>
+<body class="{{ theme }}">
+    <nav class="top-nav">
+        <a href="/" class="nav-logo">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="24" fill="#EA4335"/>
+                <path d="M24 12 L42.7 36 A24 24 0 0 1 5.3 36 Z" fill="#FBBC05"/>
+                <path d="M5.3 36 L24 12 A24 24 0 0 1 42.7 36 Z" fill="#EA4335"/>
+                <path d="M42.7 36 L5.3 36 A24 24 0 0 1 24 12 Z" fill="#34A853"/>
+                <path d="M24 12 L36.4 12 A24 24 0 0 1 42.7 36 L24 24 Z" fill="#FBBC05"/>
+                <path d="M5.3 36 L24 24 L12 12 A24 24 0 0 0 5.3 36 Z" fill="#EA4335"/>
+                <path d="M42.7 36 L24 24 L5.3 36 Z" fill="#34A853"/>
+                <circle cx="24" cy="24" r="10" fill="#4285F4"/>
+                <circle cx="24" cy="24" r="5" fill="white"/>
+            </svg>
+            <span>Chrome for Developers</span>
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="/docs" class="{% if request.path.startswith('/docs') and not request.path.startswith('/docs/extensions') %}active{% endif %}">Docs</a>
+            <a href="/blog" class="{% if request.path.startswith('/blog') %}active{% endif %}">Blog</a>
+            <a href="/release-notes" class="{% if request.path.startswith('/release-notes') %}active{% endif %}">Release Notes</a>
+            <a href="/docs/extensions" class="{% if request.path.startswith('/docs/extensions') %}active{% endif %}">Extensions</a>
+        </div>
+
+        <div class="nav-right">
+            <form class="search-box" action="/search" method="GET">
+                <span class="material-icons" style="font-size:20px;color:var(--on-surface-secondary);margin-right:8px;">search</span>
+                <input type="text" name="q" placeholder="Search" value="{{ request.args.get('q', '') }}" autocomplete="off">
+            </form>
+            <form method="POST" action="/toggle-theme" style="margin:0;">
+                <button type="submit" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="material-icons" style="font-size:20px;">
+                        {% if theme == 'dark' %}light_mode{% else %}dark_mode{% endif %}
+                    </span>
+                </button>
+            </form>
+            <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle navigation">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/docs">Docs</a>
+            <a href="/blog">Blog</a>
+            <a href="/docs/extensions">Extensions</a>
+            <a href="/release-notes">Release Notes</a>
+        </div>
+        <p class="footer-note">Mock of developer.chrome.com</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
